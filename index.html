@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiddua 💖 Proposal</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+/* Cinematic Intro */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 8vw;
+    letter-spacing: 5px;
+    animation: fadeOut 4s forwards 3s;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* Main Content */
+#mainContent {
+    display: none;
+    height: 100vh;
+    background: linear-gradient(45deg, #ff4e50, #fc913a);
+    padding-top: 15vh;
+}
+
+h1 {
+    font-size: 7vw;
+    padding: 0 10px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 5vw;
+    border: none;
+    border-radius: 10px;
+    margin: 15px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yes {
+    position: static;
+    background: #ff0066;
+    color: white;
+}
+
+#no {
+    background: white;
+    color: black;
+}
+
+/* Ring Box */
+.ring-box {
+    width: 30vw;
+    height: 20vw;
+    max-width: 150px;
+    max-height: 100px;
+    background: #800020;
+    margin: 30px auto;
+    position: relative;
+    border-radius: 10px;
+    display: none;
+}
+
+.lid {
+    width: 100%;
+    height: 50%;
+    background: #a00030;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 10px 10px 0 0;
+    transform-origin: top;
+    transition: transform 1s;
+}
+
+.ring {
+    font-size: 8vw;
+    position: absolute;
+    bottom: 10%;
+    left: 35%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out 1s;
+}
+
+.open .lid {
+    transform: rotateX(150deg);
+}
+
+.open .ring {
+    opacity: 1;
+}
+
+/* Hearts */
+.hearts {
+    position: fixed;
+    font-size: 25px;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="intro">
+    💖 TIDDUA 💖
+</div>
+
+<div id="mainContent">
+    <h1>Will You Be My Valentine? 💘</h1>
+    <button id="yes" onclick="celebrate()">Yes 💕</button>
+    <button id="no" onmouseover="moveButton()">No 😜</button>
+
+    <div class="ring-box" id="ringBox">
+        <div class="lid"></div>
+        <div class="ring">💍</div>
+    </div>
+</div>
+
+<script>
+
+setTimeout(() => {
+    document.getElementById("mainContent").style.display = "block";
+}, 4000);
+
+function moveButton() {
+    var button = document.getElementById("no");
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 100);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function celebrate() {
+
+    // Voice
+    let msg = new SpeechSynthesisUtterance("I Love You Tiddua");
+    msg.pitch = 1;
+    msg.rate = 0.9;
+    speechSynthesis.speak(msg);
+
+    // Confetti
+    confetti({
+        particleCount: 250,
+        spread: 120,
+        origin: { y: 0.6 }
+    });
+
+    // Hearts rain
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.classList.add("hearts");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }
+
+    // Ring animation
+    var box = document.getElementById("ringBox");
+    box.style.display = "block";
+    setTimeout(() => {
+        box.classList.add("open");
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
